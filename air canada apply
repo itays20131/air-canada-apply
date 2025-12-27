@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Canada 🍁</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f5f5f5;
+        direction: rtl;
+    }
+    header {
+        position: relative;
+        background-color: #e60012;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+    header h1 {
+        margin: 0;
+        font-size: 2em;
+    }
+    .logo {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 1.2em;
+        color: white;
+        font-weight: bold;
+    }
+    nav {
+        text-align: center;
+        margin: 15px 0;
+    }
+    nav a {
+        text-decoration: none;
+        color: #e60012;
+        margin: 0 10px;
+        font-weight: bold;
+    }
+    section {
+        max-width: 800px;
+        margin: 20px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    h2 {
+        color: #e60012;
+        text-align: center;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+    ul li {
+        margin: 10px 0;
+        font-size: 1.1em;
+    }
+    form input, form select, form textarea, form button {
+        width: 100%;
+        padding: 12px;
+        margin: 5px 0 15px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+    }
+    form button {
+        background-color: #e60012;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 10px;
+        font-size: 1.1em;
+        padding: 15px;
+    }
+    footer {
+        text-align: center;
+        padding: 15px;
+        background: #eee;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Air Canada 🍁</h1>
+    <div class="logo">PTS | Roblox</div>
+</header>
+
+<nav>
+    <a href="#about">אודות</a>
+    <a href="#roles">דרגות</a>
+    <a href="#apply">הצטרפות</a>
+    <a href="#rules">חוקים</a>
+</nav>
+
+<section id="about">
+    <h2>אודות</h2>
+    <p>ברוכים הבאים ל-Air Canada!  
+    הצטרפו לטיסות ואימונים ב-Pilot Training Simulator ברובלוקס.  
+    חוויית RP מלאה וטיסות מגניבות 🍁✈️</p>
+</section>
+
+<section id="roles">
+    <h2>דרגות ותפקידים</h2>
+    <ul>
+        <li>🧳 נוסעים אקונומי – נוסעים רגילים</li>
+        <li>💼 נוסעים ביזנס – נוסעים VIP עם POV מיוחד</li>
+        <li>✈️ טייס נוסעים – מבצע המראות ונחיתות, אחראי על המטוס</li>
+        <li>📡 ATC – נותן הוראות Takeoff/Landing, מסנכרן טיסות</li>
+    </ul>
+</section>
+
+<section id="apply">
+    <h2>הצטרפות</h2>
+    <form id="applyForm">
+        <input type="text" name="robloxUsername" placeholder="שם משתמש ברובלוקס" required>
+        <input type="number" name="age" placeholder="גיל" required>
+        <select name="role" required>
+            <option value="">בחר דרגה</option>
+            <option value="economy">נוסעים אקונומי 🧳</option>
+            <option value="business">נוסעים ביזנס 💼</option>
+            <option value="pilot">טייס נוסעים ✈️</option>
+            <option value="atc">ATC 📡</option>
+        </select>
+        <textarea name="experience" placeholder="ניסיון ב-PTS / Roblox (Optional)"></textarea>
+        <textarea name="additional" placeholder="מידע נוסף (Optional)"></textarea>
+        <button type="submit">שלח בקשה</button>
+    </form>
+</section>
+
+<section id="rules">
+    <h2>חוקים</h2>
+    <ul>
+        <li>כבוד לכולם – אין קללות או טרולינג</li>
+        <li>עקבו אחרי ההוראות של Trainers ו-ATC</li>
+        <li>אין ספאם בצ׳אט</li>
+        <li>טיסות רק עם הרשאה</li>
+     
+    </ul>
+</section>
+
+<footer>
+    © 2025 Air Canada | Not affiliated with the real airline
+</footer>
+
+<script>
+const webhookURL = "https://discord.com/api/webhooks/1454557014972694621/lgWx_Rd1dRa6v2lkkOZsPt7vkrOsXwoO548Y9WhE_yHxH-XIyoiMCKGmEKroX8m6l_Ng";
+
+document.getElementById("applyForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const data = {
+        content: `📩 בקשה חדשה להצטרפות ל-Air Canada 🍁\n` +
+                 `שם משתמש: ${this.robloxUsername.value}\n` +
+                 `גיל: ${this.age.value}\n` +
+                 `דרגה: ${this.role.value}\n` +
+                 `ניסיון: ${this.experience.value}\n` +
+                 `מידע נוסף: ${this.additional.value}`
+    };
+
+    fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(() => alert("הבקשה נשלחה בהצלחה!"))
+    .catch(() => alert("שגיאה בשליחה. בדוק את ה-Webhook URL."));
+});
+</script>
+
+</body>
+</html>
+
+
+
+
